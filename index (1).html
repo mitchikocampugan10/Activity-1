@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mitchiko Campugan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:ital@0;1&family=Quicksand:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose: #e8537a;
+      --blush: #f4a7b9;
+      --cream: #fff8f4;
+      --deep: #2b1a2a;
+      --mid: #6e3d5a;
+      --gold: #d4a55a;
+      --soft: #f9e8ef;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── Animated background ── */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 20%, #f7cde088 0%, transparent 60%),
+        radial-gradient(ellipse 60% 70% at 85% 75%, #fde8d088 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 50% 50%, #fff0f588 0%, transparent 80%),
+        linear-gradient(160deg, #fff4fb 0%, #ffecd8 50%, #fdf6ff 100%);
+    }
+
+    .petal {
+      position: fixed;
+      width: 18px; height: 22px;
+      border-radius: 50% 10% 50% 10%;
+      opacity: 0;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-60px) rotate(0deg); opacity: 0.7; }
+      80%  { opacity: 0.5; }
+      100% { transform: translateY(110vh) rotate(400deg); opacity: 0; }
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 28px 80px;
+    }
+
+    /* ── Header / Hero ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 56px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .label {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 18px;
+      opacity: 0.8;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      color: var(--rose);
+      line-height: 1.1;
+      text-decoration: underline;
+      text-decoration-color: var(--blush);
+      text-underline-offset: 6px;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--mid);
+      margin-top: 14px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 36px 0 32px;
+    }
+    .divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--blush), transparent); }
+    .divider .gem { color: var(--rose); font-size: 1rem; }
+
+    /* ── Cards ── */
+    .card {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(232,83,122,0.12);
+      border-radius: 20px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 28px rgba(232,83,122,0.07), 0 1px 4px rgba(0,0,0,0.04);
+      animation: fadeUp 0.9s ease both;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 40px rgba(232,83,122,0.13);
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      color: var(--mid);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--blush), transparent);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      line-height: 1.65;
+      font-size: 0.97rem;
+      color: #4a2d3a;
+    }
+    .info-row .icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .badge {
+      background: linear-gradient(135deg, var(--soft), #ffe4ef);
+      border: 1px solid rgba(232,83,122,0.2);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.84rem;
+      color: var(--mid);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background 0.2s;
+    }
+    .badge:hover { background: linear-gradient(135deg, #ffd6e7, #ffe8d0); }
+
+    /* ── Age highlight ── */
+    .age-pill {
+      display: inline-block;
+      background: linear-gradient(120deg, var(--rose), #c0396a);
+      color: #fff;
+      border-radius: 50px;
+      padding: 4px 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 14px rgba(232,83,122,0.25);
+    }
+
+    /* ── Travel section ── */
+    .places {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .place-card {
+      background: linear-gradient(135deg, #fff0f5, #fde8d8);
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--mid);
+      border: 1px solid rgba(232,83,122,0.12);
+      transition: transform 0.25s ease;
+    }
+    .place-card:hover { transform: scale(1.04); }
+    .place-card .emoji { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--blush);
+      animation: fadeUp 1.2s ease both;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.25s; }
+    .card:nth-child(3) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-canvas"></div>
+
+  <!-- Falling petals -->
+  <script>
+    const colors = ['#f4a7b9','#e8537a','#fcd5ce','#ffdde1','#f9c6d0','#f6a5c0'];
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDuration = (7 + Math.random() * 10) + 's';
+      p.style.animationDelay = (Math.random() * 12) + 's';
+      p.style.width = (10 + Math.random() * 14) + 'px';
+      p.style.height = (14 + Math.random() * 10) + 'px';
+      p.style.borderRadius = Math.random() > 0.5 ? '50% 10% 50% 10%' : '60% 40% 60% 40%';
+      document.body.appendChild(p);
+    }
+  </script>
+
+  <div class="wrapper">
+
+    <!-- Hero -->
+    <div class="hero">
+      <p class="label">🌸 Website Development &nbsp;·&nbsp; Activity 1</p>
+      <h1>I am Mitchiko Campugan</h1>
+      <p class="hero-sub">18 years old · Cebu City, Philippines</p>
+    </div>
+
+    <!-- About Me -->
+    <div class="card">
+      <h2>🌺 About Me</h2>
+
+      <div class="age-pill">✨ 18 years old</div>
+
+      <div class="info-row">
+        <span class="icon">📍</span>
+        <span>I live in <strong>Sitio Panaghiusa, Basak San Nicolas, Cebu City.</strong></span>
+      </div>
+
+      <div class="info-row">
+        <span class="icon">🎮</span>
+        <span>My hobbies are watching K-dramas, playing Mobile Legends, eating, and sleeping.</span>
+      </div>
+
+      <div class="info-row">
+        <span class="icon">🍰</span>
+        <span>My favorite desserts are:</span>
+      </div>
+      <div class="badge-row" style="margin-bottom:14px; margin-left:28px;">
+        <span class="badge">🥧 Egg Pie</span>
+        <span class="badge">🍮 Mango Float</span>
+        <span class="badge">🍉 Watermelon</span>
+      </div>
+
+      <div class="info-row">
+        <span class="icon">🏃‍♀️</span>
+        <span>I like jogging and traveling.</span>
+      </div>
+
+      <div class="info-row">
+        <span class="icon">💞</span>
+        <span>My favorite part of life is when my family travels together and spends time together.</span>
+      </div>
+    </div>
+
+    <div class="divider"><span></span><span class="gem">✦</span><span></span></div>
+
+    <!-- Life & Travel -->
+    <div class="card">
+      <h2>✈️ Life & Travel</h2>
+
+      <div class="info-row">
+        <span class="icon">🌍</span>
+        <span>I love traveling and exploring beautiful places!</span>
+      </div>
+
+      <p style="font-size:0.88rem; color:var(--mid); margin-bottom:14px; font-style:italic;">Places I've visited:</p>
+
+      <div class="places">
+        <div class="place-card">
+          <span class="emoji">🐠</span>
+          Moalboal
+        </div>
+        <div class="place-card">
+          <span class="emoji">💧</span>
+          Kawasan Falls
+        </div>
+        <div class="place-card">
+          <span class="emoji">🐋</span>
+          Oslob
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Made with 🌸 love &nbsp;·&nbsp; Mitchiko Campugan &nbsp;·&nbsp; 2025
+    </footer>
+
+  </div>
+</body>
+</html>
